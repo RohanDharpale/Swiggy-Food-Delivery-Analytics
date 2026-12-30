@@ -1,0 +1,32 @@
+# Swiggy Food Delivery Analytics — Power BI Starter Project
+
+## Files
+- `Swiggy_PowerBI_Database.xlsx`: Excel source database with 8,000 orders and lookup tables.
+- `Swiggy_DAX_Measures.dax`: DAX measures to paste into Power BI.
+- `PowerBI_Setup_Guide.txt`: relationship setup and dashboard build plan.
+
+## Import and model
+1. Open Power BI Desktop.
+2. Select **Get data → Excel workbook** and import Orders, Customers, Restaurants, DeliveryPartners, and Date.
+3. In Model view, create these one-to-many relationships (dimension on the 1 side):
+   - Customers[CustomerID] → Orders[CustomerID]
+   - Restaurants[RestaurantID] → Orders[RestaurantID]
+   - DeliveryPartners[PartnerID] → Orders[PartnerID]
+   - Date[Date] → Orders[OrderDate]
+4. Keep cross-filter direction as Single. Mark the Date table as the date table using Date[Date].
+5. Open the DAX file and create the measures in Power BI. Set percentage measures to Percentage and revenue/AOV to Currency (INR).
+
+## Suggested report pages
+1. Executive Overview: cards for Net Revenue, Total Orders, AOV, Unique Customers, Cancellation Rate; line chart by Date[YearMonth]; bar chart by City; donut by OrderStatus.
+2. Sales Analysis: revenue by month, cuisine, city, payment method; discount impact.
+3. Restaurant Performance: top restaurants by order count/revenue, rating and cuisine slicers.
+4. Customer Analysis: customer segment, city, repeat frequency, order value.
+5. Delivery Performance: average delivery time, prep vs travel time, partner/area performance.
+6. Discounts & Offers: coupon orders, discount amount, revenue by coupon use.
+7. City Analysis: orders, revenue, AOV and delivery time by city/area.
+
+## Useful slicers
+Date, City, FoodCategory, OrderStatus, PaymentMethod, CustomerSegment, PriceSegment.
+
+## Important
+This is fictional, synthetic practice data designed for a Power BI portfolio project. It is not official Swiggy data and does not represent Swiggy's actual business performance. This package contains the Excel source and build materials; a native `.pbix` report must be assembled and saved in Power BI Desktop.

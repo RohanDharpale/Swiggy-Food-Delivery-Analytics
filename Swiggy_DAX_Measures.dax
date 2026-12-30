@@ -1,0 +1,65 @@
+-- Swiggy Power BI Dashboard: DAX measures
+-- Create these measures in the Orders table (or a dedicated Measures table).
+
+Total Orders =
+DISTINCTCOUNT(Orders[OrderID])
+
+Delivered Orders =
+CALCULATE([Total Orders], Orders[OrderStatus] = "Delivered")
+
+Cancelled Orders =
+CALCULATE([Total Orders], Orders[OrderStatus] = "Cancelled")
+
+Total Order Value =
+SUM(Orders[OrderAmount])
+
+Total Discounts =
+SUM(Orders[DiscountAmount])
+
+Delivery Fee Revenue =
+SUM(Orders[DeliveryFee])
+
+Net Revenue =
+SUM(Orders[NetRevenue])
+
+Average Order Value =
+DIVIDE([Total Order Value], [Total Orders], 0)
+
+Average Delivery Time (Min) =
+AVERAGE(Orders[DeliveryTimeMin])
+
+Average Prep Time (Min) =
+AVERAGE(Orders[PrepTimeMin])
+
+Average Customer Rating =
+AVERAGE(Orders[Rating])
+
+Cancellation Rate =
+DIVIDE([Cancelled Orders], [Total Orders], 0)
+
+Delivery Success Rate =
+DIVIDE([Delivered Orders], [Total Orders], 0)
+
+Unique Customers =
+DISTINCTCOUNT(Orders[CustomerID])
+
+Orders per Customer =
+DIVIDE([Total Orders], [Unique Customers], 0)
+
+Orders Previous Month =
+CALCULATE([Total Orders], DATEADD('Date'[Date], -1, MONTH))
+
+Orders MoM Growth % =
+DIVIDE([Total Orders] - [Orders Previous Month], [Orders Previous Month], 0)
+
+Revenue Previous Month =
+CALCULATE([Net Revenue], DATEADD('Date'[Date], -1, MONTH))
+
+Revenue MoM Growth % =
+DIVIDE([Net Revenue] - [Revenue Previous Month], [Revenue Previous Month], 0)
+
+Weekend Orders =
+CALCULATE([Total Orders], 'Date'[Weekend] = "Weekend")
+
+Coupon Orders =
+CALCULATE([Total Orders], Orders[CouponUsed] = "Yes")
